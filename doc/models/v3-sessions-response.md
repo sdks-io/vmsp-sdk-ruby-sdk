@@ -1,0 +1,206 @@
+
+# V3 Sessions Response
+
+## Structure
+
+`V3SessionsResponse`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `status_code` | `Integer` | Required | OCPI status code, 1000 for success. |
+| `status_message` | `String` | Optional | An optional status message which may help when debugging. |
+| `timestamp` | `DateTime` | Required | The time this message was generated. |
+| `data` | [`Array[Session]`](../../doc/models/session.md) | Optional | Response data object or list of objects. |
+
+## Example
+
+```ruby
+v3_sessions_response = V3SessionsResponse.new(
+  1000,
+  DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+  'status_message8',
+  [
+    Session.new(
+      'country_code0',
+      'party_id2',
+      'id0',
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      82.52,
+      CdrToken.new(
+        'country_code8',
+        'party_id4',
+        TokenTypeEnum::OTHER,
+        'contract_id0'
+      ),
+      AuthMethodEnum::WHITELIST,
+      'location_id4',
+      'evse_uid4',
+      'currency0',
+      SessionStatusEnum::IDLING,
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      'authorization_reference0',
+      [
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        ),
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        ),
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        )
+      ],
+      'connector_id6',
+      [
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        ),
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        ),
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        )
+      ]
+    ),
+    Session.new(
+      'country_code0',
+      'party_id2',
+      'id0',
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      82.52,
+      CdrToken.new(
+        'country_code8',
+        'party_id4',
+        TokenTypeEnum::OTHER,
+        'contract_id0'
+      ),
+      AuthMethodEnum::WHITELIST,
+      'location_id4',
+      'evse_uid4',
+      'currency0',
+      SessionStatusEnum::IDLING,
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+      'authorization_reference0',
+      [
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        ),
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        ),
+        AddOnFee.new(
+          ChargeTypeEnum::TAX,
+          'description6',
+          251.98,
+          35.08,
+          AddOnFeeTypeEnum::HOURLY
+        )
+      ],
+      'connector_id6',
+      [
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        ),
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        ),
+        ChargingPeriod.new(
+          DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+          [
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            ),
+            CdrDimension.new(
+              CdrDimensionTypeEnum::MAX_POWER,
+              148.9
+            )
+          ],
+          'tariff_id2'
+        )
+      ]
+    )
+  ]
+)
+```
+

@@ -1,0 +1,73 @@
+
+# Environment-Based Client Initialization
+
+The SDK client can also be initialized directly from environment variables using the `from_env` class method. This allows the SDK to automatically read configuration values from the runtime environment or a `.env` file.
+
+```ruby
+require 'e_mobility_vmspocpiap_is'
+include EMobilityVmspocpiapIs
+
+# Create client from environment
+client = Client.from_env
+```
+
+You can also load values from a `.env` file before creating the client.
+To do this, install and use the dotenv
+gem:
+
+```
+gem install dotenv
+```
+
+Now require 'dotenv/load' automatically loads all variables from a `.env` file into `ENV`,
+so the `from_env` method can access them.
+
+```ruby
+require 'dotenv/load'
+require 'e_mobility_vmspocpiap_is'
+include EMobilityVmspocpiapIs
+
+# Create client from environment
+client = Client.from_env
+```
+
+The same method can accept keyword arguments to override any values read from the environment.
+
+```ruby
+require 'e_mobility_vmspocpiap_is'
+include EMobilityVmspocpiapIs
+
+client = Client.from_env(
+  bearer_authorization_credentials: BearerAuthorizationCredentials.new(
+    access_token: 'AccessToken'
+  ),
+  ocpi_authorization_credentials: OcpiAuthorizationCredentials.new(
+    authorization: 'Authorization'
+  )
+)
+```
+
+Values provided through arguments take precedence over those defined in environment variables.
+
+Authentication credentials are left out of the example `.env` file below. Keep credentials out of `.env` and configuration files that are committed to source control or shipped with your application, and load them at runtime from a secret manager or your hosting platform's environment instead. Pass them to `from_env` as keyword arguments, as shown above.
+
+## Example .env File
+
+```ruby
+URL=enum_apitestshellcomnaev
+ENVIRONMENT='production'
+
+TIMEOUT=60
+MAX_RETRIES=3
+BACKOFF_FACTOR=2
+RETRY_INTERVAL=1
+RETRY_STATUSES=408,413
+RETRY_METHODS=GET,PUT,DELETE
+PROXY_ADDRESS='http://localhost:3000'
+PROXY_PORT=8080
+```
+
+## Note
+
+- If an environment variable is not defined, the default SDK configuration value will be used.
+
