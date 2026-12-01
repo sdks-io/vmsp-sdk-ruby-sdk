@@ -16,16 +16,16 @@ eMobility VMSP OCPI APIs. This set of APIs are for North Americas Region. These 
 Install the gem from the command line:
 
 ```bash
-gem install vmsp-sdk -v 1.0.0
+gem install vmsp-sdk -v 1.0.1
 ```
 
 Or add the gem to your Gemfile and run `bundle`:
 
 ```ruby
-gem 'vmsp-sdk', '1.0.0'
+gem 'vmsp-sdk', '1.0.1'
 ```
 
-For additional gem details, see the [RubyGems page for the vmsp-sdk gem](https://rubygems.org/gems/vmsp-sdk/versions/1.0.0).
+For additional gem details, see the [RubyGems page for the vmsp-sdk gem](https://rubygems.org/gems/vmsp-sdk/versions/1.0.1).
 
 ## IRB Console Usage
 
@@ -64,14 +64,14 @@ ruby bin/console
 
 ## Initialize the API Client
 
-**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/client.md)
+**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/client.md)
 
 The following parameters are configurable for the API Client:
 
 | Parameter | Type | Description |
 |  --- | --- | --- |
 | url | `UrlEnum` | This variable specifies the type of environment. Environments:<br><br>* `api.shell.com/na/ev` - Production<br>* `api-test.shell.com/na/ev` - TEST<br>*Default*: `UrlEnum::ENUM_APITESTSHELLCOMNAEV` |
-| environment | [`Environment`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/README.md#environments) | The API environment. <br> **Default: `Environment.PRODUCTION`** |
+| environment | [`Environment`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/README.md#environments) | The API environment. <br> **Default: `Environment.PRODUCTION`** |
 | connection | `Faraday::Connection` | The Faraday connection object passed by the SDK user for making requests |
 | adapter | `Faraday::Adapter` | The Faraday adapter object passed by the SDK user for performing http requests |
 | timeout | `Float` | The value to use for connection timeout. <br> **Default: 60** |
@@ -81,9 +81,9 @@ The following parameters are configurable for the API Client:
 | retry_statuses | `Array` | A list of HTTP statuses to retry. <br> **Default: [408, 413, 429, 500, 502, 503, 504, 521, 522, 524]** |
 | retry_methods | `Array` | A list of HTTP methods to retry. <br> **Default: %i[get put]** |
 | http_callback | `HttpCallBack` | The Http CallBack allows defining callables for pre and post API calls. |
-| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
-| bearer_authorization_credentials | [`BearerAuthorizationCredentials`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/auth/oauth-2-bearer-token.md) | The credential object for OAuth 2 Bearer token |
-| ocpi_authorization_credentials | [`OcpiAuthorizationCredentials`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/auth/custom-header-signature.md) | The credential object for Custom Header Signature |
+| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
+| bearer_authorization_credentials | [`BearerAuthorizationCredentials`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/auth/oauth-2-bearer-token.md) | The credential object for OAuth 2 Bearer token |
+| ocpi_authorization_credentials | [`OcpiAuthorizationCredentials`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/auth/custom-header-signature.md) | The credential object for Custom Header Signature |
 
 The API client can be initialized as follows:
 
@@ -115,7 +115,7 @@ include EMobilityVmspocpiapIs
 client = Client.from_env
 ```
 
-See the [`Environment-Based Client Initialization`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/environment-based-client-initialization.md) section for details.
+See the [`Environment-Based Client Initialization`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/environment-based-client-initialization.md) section for details.
 
 ## Environments
 
@@ -131,37 +131,37 @@ The SDK can be configured to use a different environment for making API calls. A
 
 This API uses the following authentication schemes.
 
-* [`bearerAuthorization (OAuth 2 Bearer token)`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/auth/oauth-2-bearer-token.md)
-* [`ocpiAuthorization (Custom Header Signature)`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/auth/custom-header-signature.md)
+* [`bearerAuthorization (OAuth 2 Bearer token)`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/auth/oauth-2-bearer-token.md)
+* [`ocpiAuthorization (Custom Header Signature)`](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/auth/custom-header-signature.md)
 
 ## List of APIs
 
-* [CD Rs PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/cd-rs-pull.md)
-* [CD Rs PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/cd-rs-push.md)
-* [Commands Callback](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/commands-callback.md)
-* [Locations PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/locations-pull.md)
-* [Locations PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/locations-push.md)
-* [Sessions PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/sessions-pull.md)
-* [Sessions PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/sessions-push.md)
-* [Tariffs PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/tariffs-pull.md)
-* [Tariffs PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/tariffs-push.md)
-* [Account](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/account.md)
-* [Commands](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/controllers/commands.md)
+* [CD Rs PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/cd-rs-pull.md)
+* [CD Rs PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/cd-rs-push.md)
+* [Commands Callback](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/commands-callback.md)
+* [Locations PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/locations-pull.md)
+* [Locations PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/locations-push.md)
+* [Sessions PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/sessions-pull.md)
+* [Sessions PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/sessions-push.md)
+* [Tariffs PULL](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/tariffs-pull.md)
+* [Tariffs PUSH](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/tariffs-push.md)
+* [Account](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/account.md)
+* [Commands](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/controllers/commands.md)
 
 ## SDK Infrastructure
 
 ### Configuration
 
-* [ProxySettings](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/proxy-settings.md)
-* [Environment-Based Client Initialization](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/environment-based-client-initialization.md)
+* [ProxySettings](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/proxy-settings.md)
+* [Environment-Based Client Initialization](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/environment-based-client-initialization.md)
 
 ### HTTP
 
-* [HttpResponse](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/http-response.md)
-* [HttpRequest](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/http-request.md)
+* [HttpResponse](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/http-response.md)
+* [HttpRequest](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/http-request.md)
 
 ### Utilities
 
-* [ApiHelper](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/api-helper.md)
-* [DateTimeHelper](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.0/doc/date-time-helper.md)
+* [ApiHelper](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/api-helper.md)
+* [DateTimeHelper](https://www.github.com/sdks-io/vmsp-sdk-ruby-sdk/tree/1.0.1/doc/date-time-helper.md)
 

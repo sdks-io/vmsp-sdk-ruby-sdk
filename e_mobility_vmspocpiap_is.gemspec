@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name = 'vmsp-sdk'
-  s.version = '1.0.0'
+  s.version = '1.0.1'
   s.summary = 'SDK for Shell VMSP API'
   s.description = 'SDK for Shell VMSP API'
   s.authors = ['APIMatic Developer']
